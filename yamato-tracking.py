@@ -4,7 +4,6 @@ import io
 import ssl
 import sys
 import threading
-import time
 
 from PIL import Image, ImageEnhance
 from bs4 import BeautifulSoup
@@ -45,7 +44,7 @@ class taskTray:
         # 通知済みフラグ
         self.notified = False
         # スレッド実行モード
-        self.running = False
+        self.stop_event = threading.Event()
         self.session = requests.Session()
         self.session.mount('https://', YamatoAdapter())
 
@@ -99,21 +98,21 @@ class taskTray:
     def runSchedule(self):
         schedule.every(INTERVAL).seconds.do(self.doCheck)
 
-        while self.running:
+        while not self.stop_event.is_set():
             schedule.run_pending()
-            time.sleep(1)
+            if self.stop_event.wait(1):
+                break
 
     def stopApp(self):
-        self.running = False
+        self.stop_event.set()
         self.app.stop()
 
     def runApp(self):
-        self.running = True
+        self.stop_event.clear()
 
-        task_thread = threading.Thread(target=self.runSchedule)
-        task_thread.start()
+        threading.Thread(target=self.doCheck).start()
 
-        self.app.run_detached()
+        self.app.run()
 
 
 if __name__ == '__main__':
