@@ -39,8 +39,10 @@ class YamatoAdapter(HTTPAdapter):
 
 class taskTray:
     def __init__(self, codes):
-        # 追跡番号
-        self.codes = codes
+        # 追跡番号と配達状態
+        self.codes = dict()
+        for code in codes:
+            self.codes[code] = str()
         # 通知済みフラグ
         self.notified = False
         # スレッド実行モード
@@ -79,6 +81,9 @@ class taskTray:
                     _time = stat[1].text
                     _name = stat[2].text
                     title = f'{code} {_stat} {_time} {_name}'
+                    if self.codes[code] != _stat:
+                        self.codes[code] = _stat
+                        print(title)
                     if _stat == '配達完了':
                         if self.notified is False:
                             self.notified = True
