@@ -95,7 +95,6 @@ class taskTray:
 
         self.app.title = '\n'.join(lines)
         self.app.icon = icon
-        self.app.update_menu()
 
     def runSchedule(self):
         schedule.every(INTERVAL).seconds.do(self.doCheck)
