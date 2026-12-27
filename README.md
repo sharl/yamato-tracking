@@ -20,3 +20,7 @@ cd yamato-tracking
 .\.venv\Scripts\activate
 python yamato-tracking.py xxxxxxxxxxxx
 ```
+
+## Sound
+【効果音】 ページを開く・ゲーム風決定音　かわいい - ニコニ・コモンズ
+https://commons.nicovideo.jp/works/nc504967

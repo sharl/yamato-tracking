@@ -4,6 +4,7 @@ import io
 import ssl
 import sys
 import threading
+import winsound as ws
 
 from PIL import Image, ImageEnhance
 from bs4 import BeautifulSoup
@@ -14,6 +15,8 @@ from win11toast import notify
 import darkdetect as dd
 import requests
 import schedule
+
+from utils import resource_path
 
 INTERVAL = 60
 PreferredAppMode = {
@@ -84,6 +87,8 @@ class taskTray:
                     if self.codes[code] != _stat:
                         self.codes[code] = _stat
                         print(title)
+                        ws.PlaySound(resource_path('Assets/nc504967.wav'), ws.SND_FILENAME)
+
                     if _stat == '配達完了':
                         if self.notified is False:
                             self.notified = True
